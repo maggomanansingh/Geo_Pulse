@@ -1,0 +1,10 @@
+const express = require('express');
+const { requireAuth } = require('../middleware/auth');
+const { listAlerts, acknowledge, acknowledgeAll } = require('../controllers/alertController');
+const asyncHandler = require('../utils/asyncHandler');
+const router = express.Router();
+router.use(requireAuth);
+router.get('/', asyncHandler(listAlerts));
+router.patch('/acknowledge-all', asyncHandler(acknowledgeAll));
+router.patch('/:id/acknowledge', asyncHandler(acknowledge));
+module.exports = router;

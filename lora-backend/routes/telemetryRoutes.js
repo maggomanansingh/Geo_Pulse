@@ -1,0 +1,11 @@
+const express = require('express');
+const { requireAuth } = require('../middleware/auth');
+const { requireReceiverDevice, resolveTransmitterForReceiver } = require('../middleware/deviceAuth');
+const { ingestTelemetry, latestTelemetry, telemetryHistory, dashboardSummary } = require('../controllers/telemetryController');
+const asyncHandler = require('../utils/asyncHandler');
+const router = express.Router();
+router.post('/', requireReceiverDevice, resolveTransmitterForReceiver, asyncHandler(ingestTelemetry));
+router.get('/dashboard', requireAuth, asyncHandler(dashboardSummary));
+router.get('/:transmitterId/latest', requireAuth, asyncHandler(latestTelemetry));
+router.get('/:transmitterId/history', requireAuth, asyncHandler(telemetryHistory));
+module.exports = router;

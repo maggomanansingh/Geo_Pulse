@@ -1,0 +1,12 @@
+const express = require('express');
+const { requireAuth } = require('../middleware/auth');
+const { createTransmitter, listTransmitters, getTransmitter, updateTransmitter, deleteTransmitter } = require('../controllers/transmitterController');
+const asyncHandler = require('../utils/asyncHandler');
+const router = express.Router();
+router.use(requireAuth);
+router.post('/', asyncHandler(createTransmitter));
+router.get('/', asyncHandler(listTransmitters));
+router.get('/:id', asyncHandler(getTransmitter));
+router.patch('/:id', asyncHandler(updateTransmitter));
+router.delete('/:id', asyncHandler(deleteTransmitter));
+module.exports = router;
